@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- install.sh fills in HOME, HERE and PYTHON. caffeinate -i keeps the Mac awake while Scout runs. KeepAlive retries if Tailscale isn't up yet.
+     Settings go in EnvironmentVariables: SCOUT_NAME, SCOUT_NOTES, SCOUT_MODEL, SCOUT_BACKUP, SCOUT_TOOLS. -->
+<plist version="1.0"><dict>
+  <key>Label</key><string>ca.zacfinkelstein.scout-listener</string>
+  <key>ProgramArguments</key><array>
+    <string>/usr/bin/caffeinate</string><string>-i</string>
+    <string>@PYTHON@</string><string>-u</string><string>@HERE@/listener.py</string>
+  </array>
+  <key>EnvironmentVariables</key><dict><key>PATH</key><string>/opt/homebrew/bin:@HOME@/.local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string></dict>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><true/>
+  <key>ThrottleInterval</key><integer>10</integer>
+  <key>StandardErrorPath</key><string>@HOME@/Library/Logs/scout-listener.log</string>
+  <key>StandardOutPath</key><string>@HOME@/Library/Logs/scout-listener.log</string>
+</dict></plist>
